@@ -6,24 +6,119 @@
 <title>ImpostorBoy</title>
 <link rel="icon" href="/impo.png">
 	<style>
-	nav {
-	    display: flex;
-	}
-	nav a {
-	    margin-right: 1rem;
-	}
-	nav a img {
-	    width: 1.5em;
-	    height: 1.5em;
-	    vertical-align: middle;
-	    margin-right: 0.25rem;
-	}
+  html { height: 100%; }
+
+  body {
+    height: 100dvh;
+    margin: 0;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  nav { display: flex; margin: 8px 8px 0; }
+  nav a { margin-right: 1rem; }
+  nav a img {
+    width: 1.5em;
+    height: 1.5em;
+    vertical-align: middle;
+    margin-right: 0.25rem;
+  }
+
+  .app {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: calc(1.5rem + env(safe-area-inset-top, 0px)) 1.5rem
+      calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    overflow: hidden;
+    background: #fff;
+    color: #0a0a0a;
+    font-family: "Geist", "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.5;
+    box-sizing: border-box;
+  }
+  .app *, .app *::before, .app *::after { box-sizing: border-box; }
+
+  h2 {
+    margin: 1rem 0;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  .messages {
+    flex: 1;
+    min-height: 0;
+    margin-bottom: 1rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .messages > :not(:last-child) { margin-bottom: 0.5rem; }
+
+  #messageForm {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  #messageForm input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  input, button {
+    height: 2rem;
+    padding: 0 0.625rem;
+    border: 1px solid #e5e5e5;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.75rem;
+    line-height: 1.333;
+    transition: 0.15s;
+  }
+
+  input::placeholder {
+    color: #737373;
+    opacity: 1;
+  }
+
+  button {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.625rem;
+    border-color: transparent;
+    background: #171717;
+    color: #fafafa;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  button:hover { background: #171717cc; }
+  button:active { translate: 0 1px; }
+
+  input:focus-visible,
+  button:focus-visible {
+    outline: none;
+    border-color: #a3a3a3;
+    box-shadow: 0 0 0 1px #a3a3a380;
+  }
 	</style>
 </head>
 <body>
 	<nav>
 	<a href="/"><img src="/impo.png" alt="lol why your cursor stuck at..." />Main</a> <a href="/projects.html">All projects</a> <a href="https://its.impostorboy.ru"><img src="/its.png" alt="lol why your cursor stuck at..." />ITS</a> <a href="https://github.com/ImpostorBoy228"><img src="/github.svg" alt="github" />Github</a> <a href="/ass.html">Asshole communication</a> <a href="https://writeshit.impostorboy.ru" style="margin-left: auto"><img src="/bb.png" alt="lol why your cursor stuck at..." />Insane Tales</a>
 	</nav>
+	<hr>
+	<div class="app">
     <h2>Asshole Communication</h2>
     <div id="messages" class="messages"></div>
     <form id="messageForm">
@@ -31,6 +126,7 @@
         <input type="text" id="lol" placeholder="message" required>
         <button type="submit" id="bruh">Let's dance, baby</button>
     </form>
+	</div>
     <script>
 function formatITS(ns) {
     const totalNs = BigInt(ns);
